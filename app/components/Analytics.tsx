@@ -55,11 +55,50 @@ function pageLocation() {
   return page.href;
 }
 
+const conversionLabels = {
+  consultation: "9lkQCOTX4NQdEPKuo8BF",
+  phone: "xfGjCKrf4NQdEPKuo8BF",
+  email: "9gpOCK3f4NQdEPKuo8BF",
+} as const;
+
+function recordAction(action: keyof typeof conversionLabels, eventName: string) {
+  if (!window.gtag || window["ga-disable-G-HVZLM3L1QE"] !== false ||
+      /^\/admin(?:\/|$)/.test(location.pathname)) return;
+  let choice: string | null;
+  try { choice = localStorage.getItem(key); } catch { return; }
+  if (choice !== "both" && choice !== "allow") return;
+
+  // Only send the page path. Never include form values or contact details.
+  const page = { page_location: location.origin + location.pathname, page_referrer: "" };
+  if (choice === "both") {
+    window.gtag("event", "conversion", {
+      ...page, send_to: adsId + "/" + conversionLabels[action], value: 0, currency: "CAD",
+    });
+  }
+  window.gtag("event", eventName, { ...page, send_to: id });
+}
+
+export function ContactLinks() {
+  return (
+    <>
+      <a href="tel:+16474717441" className="whitespace-nowrap hover:text-cream"
+        onClick={() => recordAction("phone", "phone_click_471")}>
+        +1.647.471.7441
+      </a>
+      <a href="tel:+16474737441" className="whitespace-nowrap hover:text-cream"
+        onClick={() => recordAction("phone", "phone_click_473")}>
+        +1.647.473.7441
+      </a>
+      <a href="mailto:info@shafeinc.com" className="hover:text-cream"
+        onClick={() => recordAction("email", "email_click")}>
+        info@shafeinc.com
+      </a>
+    </>
+  );
+}
+
 export function recordConsultation() {
-  if (location.pathname !== "/book" || window["ga-disable-G-HVZLM3L1QE"]) return;
-  window.gtag?.("event", "generate_lead", {
-    send_to: id, page_location: location.origin + "/book", page_referrer: "",
-  });
+  if (location.pathname === "/book") recordAction("consultation", "generate_lead");
 }
 
 export function AnalyticsSettings() {
@@ -141,8 +180,8 @@ export function Analytics() {
   return (
     <aside aria-label="Analytics cookies" className="fixed inset-x-4 bottom-4 z-[90] mx-auto flex max-w-3xl flex-wrap items-center gap-4 rounded-xl border border-umber/20 bg-cream p-5 text-sm text-ink shadow-lg md:bottom-6">
       <p className="flex-1 basis-[300px]">
-        Google Analytics measures visits and consultation requests. Google Ads measures
-        which ads bring visitors here. May we use cookies for these purposes?
+        May we use Google Analytics cookies to measure visits, consultation requests and
+        phone and email clicks? Google Ads cookies help us see which ads led to those actions.
         You can change your choice in Cookie settings.{" "}
         <a className="underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">How Google uses data</a>
       </p>

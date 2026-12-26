@@ -1,4 +1,4 @@
-import { AnalyticsSettings } from "./Analytics";
+import { AnalyticsSettings, ContactLinks } from "./Analytics";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -28,7 +28,7 @@ export function Footer({ showMap = false }: { showMap?: boolean }) {
             className="h-32 w-auto brightness-0 invert md:h-44"
           />
 
-          <div className="grid grid-cols-2 gap-10 text-sm sm:grid-cols-2">
+          <div className="grid grid-cols-[auto_auto] gap-5 text-sm sm:gap-10">
             {/* <div className="flex flex-col items-center gap-3">
               <span className="text-xs uppercase tracking-[0.2em] text-sand">Studio</span>
               <Link href="/projects" className="hover:text-cream">Projects</Link>
@@ -37,9 +37,7 @@ export function Footer({ showMap = false }: { showMap?: boolean }) {
             </div> */}
             <div className="flex flex-col items-center gap-3">
               <span className="text-xs uppercase tracking-[0.2em] text-sand">Contact</span>
-              <a href="mailto:info@shafeinc.com" className="hover:text-cream">
-                info@shafeinc.com
-              </a>
+              <ContactLinks />
             </div>
             <div className="flex flex-col items-center gap-3">
               <span className="text-xs uppercase tracking-[0.2em] text-sand">Social</span>
