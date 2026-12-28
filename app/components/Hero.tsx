@@ -61,13 +61,7 @@ export function Hero({ projects }: { projects: Project[] }) {
   const next = (i + 1) % slides.length;
 
   return (
-    <section ref={section} id="top" aria-label="Project slideshow" className="bg-cream px-3 pb-3 pt-(--nav-h) md:px-4">
-      {/* The hero itself is a full-bleed photo carousel with no room for a
-          literal headline — this is the page's real h1 for crawlers/screen
-          readers, visually hidden rather than skipped. */}
-      <h1 className="sr-only">
-        SHAFE Design Studio | Oakville Building Designer &amp; Permit Drawings
-      </h1>
+    <section ref={section} id="top" aria-label="Project slideshow" className="bg-cream px-3 pb-3 pt-[64px] md:px-4">
       <LoadingCurtain ready={imageReady} onOpened={signalHeroLoaded} />
       <div
         data-nav-dark
@@ -117,12 +111,24 @@ export function Hero({ projects }: { projects: Project[] }) {
 
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-espresso/50 via-transparent to-transparent" />
 
+        <div className="absolute inset-x-0 top-0 bg-gradient-to-b from-black/75 to-transparent px-6 pb-28 pt-8 text-white md:px-10 md:pt-12">
+          <h1 className="max-w-[680px] text-[clamp(1.9rem,4vw,3.8rem)] leading-[1.06] text-white">
+            Building design &amp; permit drawings
+          </h1>
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-white md:text-base">
+            Based in Oakville, serving Hamilton, Halton and the County of Brant.
+          </p>
+          <Link href="/book" className="mt-5 inline-flex min-h-[44px] items-center rounded-lg bg-cream px-5 text-sm font-semibold text-ink hover:bg-white">
+            Request a free consultation →
+          </Link>
+        </div>
+
         {/* Caption card */}
         <div className="absolute bottom-5 left-5 right-5 flex justify-start md:bottom-8 md:left-8 md:right-auto">
           <motion.div
             layout
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full max-w-md rounded-2xl border border-cream/10 bg-ink/55 px-6 pb-6 pt-4 backdrop-blur-md md:max-w-lg"
+            className="min-w-0 w-full max-w-md rounded-2xl border border-cream/10 bg-ink/55 px-6 pb-6 pt-4 backdrop-blur-md md:max-w-lg"
           >
             <div className="mb-4 flex items-center justify-between border-b border-cream/25 pb-2 text-cream">
               <span className="text-xs tracking-[0.15em] tabular-nums">
@@ -148,7 +154,7 @@ export function Hero({ projects }: { projects: Project[] }) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="flex items-end justify-between gap-4"
+                className="flex items-end justify-between gap-4 [overflow-wrap:anywhere]"
               >
                 <div>
                   <h2 className="text-xl leading-tight text-cream md:text-2xl">

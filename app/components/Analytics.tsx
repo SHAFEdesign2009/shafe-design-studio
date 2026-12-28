@@ -61,7 +61,7 @@ const conversionLabels = {
   email: "9gpOCK3f4NQdEPKuo8BF",
 } as const;
 
-function recordAction(action: keyof typeof conversionLabels, eventName: string) {
+function recordAction(action: keyof typeof conversionLabels | null, eventName: string) {
   if (!window.gtag || window["ga-disable-G-HVZLM3L1QE"] !== false ||
       /^\/admin(?:\/|$)/.test(location.pathname)) return;
   let choice: string | null;
@@ -70,7 +70,7 @@ function recordAction(action: keyof typeof conversionLabels, eventName: string) 
 
   // Only send the page path. Never include form values or contact details.
   const page = { page_location: location.origin + location.pathname, page_referrer: "" };
-  if (choice === "both") {
+  if (action && choice === "both") {
     window.gtag("event", "conversion", {
       ...page, send_to: adsId + "/" + conversionLabels[action], value: 0, currency: "CAD",
     });
@@ -95,6 +95,10 @@ export function ContactLinks() {
       </a>
     </>
   );
+}
+
+export function recordCallback() {
+  if (location.pathname === "/book") recordAction(null, "callback_request");
 }
 
 export function recordConsultation() {
@@ -178,17 +182,15 @@ export function Analytics() {
 
   if (!enabled || !open) return null;
   return (
-    <aside aria-label="Analytics cookies" className="fixed inset-x-4 bottom-4 z-[90] mx-auto flex max-w-3xl flex-wrap items-center gap-4 rounded-xl border border-umber/20 bg-cream p-5 text-sm text-ink shadow-lg md:bottom-6">
+    <aside aria-label="Analytics cookies" data-lenis-prevent="" className="sticky w-[calc(100%-2rem)] shrink-0 bottom-4 z-[90] mx-auto flex max-w-3xl max-h-[55dvh] overflow-y-auto flex-wrap items-center gap-3 rounded-xl border border-umber/20 bg-cream p-4 text-sm text-ink shadow-lg md:bottom-6">
       <p className="flex-1 basis-[300px]">
-        May we use Google Analytics cookies to measure visits, consultation requests and
-        phone and email clicks? Google Ads cookies help us see which ads led to those actions.
-        You can change your choice in Cookie settings.{" "}
+        Analytics cookies measure visits and enquiries. Ads cookies link bookings and contact clicks to ads. Change preferences in Cookie settings.{" "}
         <a className="underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">How Google uses data</a>
       </p>
       <div className="flex flex-wrap gap-2">
         {(Object.keys(choices) as Choice[]).map(value => (
           <button key={value} type="button" onClick={() => choose(value)}
-            className="rounded-lg border border-ink px-3 py-3 hover:bg-ink hover:text-cream">
+            className="rounded-lg border border-ink min-h-[44px] px-2 py-2 text-xs hover:bg-ink hover:text-cream">
             {choices[value]}
           </button>
         ))}
