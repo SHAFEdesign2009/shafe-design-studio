@@ -116,7 +116,7 @@ export function Hero({ projects }: { projects: Project[] }) {
             Building design &amp; permit drawings
           </h1>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-white md:text-base">
-            Based in Oakville, serving Hamilton, Halton and the County of Brant.
+            Based in Oakville, serving all of Ontario.
           </p>
           <Link href="/book" className="mt-5 inline-flex min-h-[44px] items-center rounded-lg bg-cream px-5 text-sm font-semibold text-ink hover:bg-white">
             Request a free consultation →
