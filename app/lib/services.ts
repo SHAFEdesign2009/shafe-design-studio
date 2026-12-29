@@ -40,3 +40,39 @@ export const services = [
     projects: ["residential-additions-milton-2024", "extension-of-building-kingston-2025"],
   },
 ];
+
+export const guides = [
+  { slug: "hamilton", name: "Hamilton", topic: "Basement entrances" },
+  { slug: "halton", name: "Halton", topic: "Three local projects" },
+  { slug: "county-of-brant", name: "County of Brant", topic: "Additional homes" },
+];
+
+export const haltonWork = [
+  {
+    slug: "residential-additions-milton-2024",
+    title: "Milton home addition",
+    goal: "Keep a usable courtyard",
+    alt: "Two-storey brick wing beside a single-storey wing around a paved courtyard in Milton",
+    overview: "The 2024 renderings show two wings framing a paved courtyard. The taller wing has dark cladding above red brick. On the entrance side, a pale gable draws attention to the front door.",
+    question: "Before extending a house, mark the part of the yard you use most. Could a second storey give you the rooms you need while keeping that space open?",
+    detail: "Follow the path from the front walk to the recessed door, then look at the courtyard view. The lower roof leaves one side of the outdoor space open to the sky. Compare the paving near the house with the lawn beyond it.",
+  },
+  {
+    slug: "lakeshore-development-burlington-2025",
+    title: "Burlington Lakeshore development",
+    goal: "Fit vehicle access into a street frontage",
+    alt: "Burlington concept with upper floors spanning a vehicle opening beside ground-floor glazing",
+    overview: "In this 2025 concept, a deep opening at one end of the building lets vehicles pass under the upper floors. Tall windows face the street along the rest of the ground floor.",
+    question: "On a development site, where can cars enter without interrupting the main walking route? Bring the survey and a sketch of the driveway you have in mind.",
+    detail: "The views show the building from different distances. In the wider view, look at the space between the front parking area and the glass doors. In the closer view, follow the brick piers up from the ground floor to see how the window spacing changes above the vehicle opening.",
+  },
+  {
+    slug: "custom-house-oakville-2025",
+    title: "Oakville custom home",
+    goal: "Plan the approach and the garden together",
+    alt: "Rear garden and projecting wings of the Oakville house with a green roof",
+    overview: "The 2025 front views show a covered entrance centred on a curved drive. At the back, two projecting wings frame a more sheltered part of the garden.",
+    question: "Which rooms should look out onto the garden? Mark those views on a lot sketch before settling on a garage location or a front entrance.",
+    detail: "The front columns line up with the centre of the circular drive. Around the back, tall windows face the lawn from both wings. Comparing the two views shows how the house presents a formal entrance to visitors while wrapping around a smaller garden space.",
+  },
+];
