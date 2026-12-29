@@ -1,4 +1,4 @@
-import { services } from "../../lib/services";
+import { haltonWork, services } from "../../lib/services";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -66,7 +66,8 @@ export async function generateMetadata({
       },
     };
   }
-  const description = p.slug === "additional-residential-unit-aru-mississauga-august-2024"
+  const example = haltonWork.find((entry) => entry.slug === slug);
+  const description = example ? example.overview : p.slug === "additional-residential-unit-aru-mississauga-august-2024"
     ? "Explore a Mississauga additional residential unit and learn what to bring to a basement apartment design consultation with SHAFE Design Studio."
     : `Explore ${p.title} in the SHAFE Design Studio building design portfolio.`;
   return {
@@ -182,6 +183,7 @@ export default async function ProjectPage({
   const index = all.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
   const project = all[index];
+  const study = haltonWork.find((entry) => entry.slug === slug);
   const service = services.find((s) => s.projects.includes(slug));
   const next = all[(index + 1) % all.length];
 
@@ -208,6 +210,14 @@ export default async function ProjectPage({
             <p className="mt-3 text-lg text-umber md:text-xl">{project.meta}</p>
           )}
         </Reveal>
+
+        {study && (
+          <section className="mb-8 max-w-3xl">
+            <h2 className="text-3xl">{study.goal}</h2>
+            <p className="mt-4 leading-relaxed text-umber">{study.detail}</p>
+            <Link className="mt-4 inline-block py-2 underline underline-offset-4" href="/areas/halton">Compare three Halton projects →</Link>
+          </section>
+        )}
 
         {service && (
           <div className="mb-10 max-w-2xl text-umber">
