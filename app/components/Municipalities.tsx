@@ -18,18 +18,25 @@ function Gallery({ start, end }: { start: number; end: number }) {
     <ul className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-4">
       {places.slice(start, end).map((name, index) => {
         const i = start + index;
+        const reverse = ["Ajax", "Guelph", "Mississauga"].includes(name);
         return (
-          <li key={name} className="flex flex-col items-center justify-center gap-3 rounded-lg border border-umber/15 bg-white px-2 py-5 text-center md:py-7">
+          <li key={name} className="overflow-hidden flex flex-col items-center justify-center gap-3 px-2 py-5 text-center md:py-7">
             <span
               aria-hidden="true"
-              className="block aspect-[2/1] w-full max-w-[180px] overflow-hidden rounded"
+              className="block aspect-[2/1] w-full max-w-[180px] mix-blend-multiply"
               style={{
+                // Reverse marks have light lettering on a dark field in the sprite.
+                filter: reverse
+                  ? "grayscale(1) invert(1) brightness(2) contrast(1.15)"
+                  : name === "London" ? "brightness(1.35)" : undefined,
+                clipPath: name === "Mississauga" ? "inset(11% 30%)" : undefined,
+                transform: name === "Mississauga" ? "scale(2.1)" : undefined,
                 backgroundImage: "url(/ontario-municipalities.webp)",
                 backgroundSize: "400% 900%",
                 backgroundPosition: `${((i % 4) * 100) / 3}% ${Math.floor(i / 4) * 12.5}%`,
               }}
             />
-            <span className="text-sm leading-5 text-ink">{name}</span>
+            <span className="font-display text-base leading-6 text-ink md:text-lg">{name}</span>
           </li>
         );
       })}
