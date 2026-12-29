@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { guides } from "../lib/services";
 import { Reveal } from "./Reveal";
 
 // Keep in row order with the four-column artwork in public.
@@ -56,6 +58,19 @@ export function Municipalities() {
       </details>
       <p className="mt-8 text-center text-ink">We serve these communities and many more across Ontario.</p>
       <p className="mt-2 text-center text-sm text-umber">Logos identify service areas and do not imply municipal endorsement.</p>
+      <nav aria-label="Local project guides" className="mt-14 border-y border-umber/20 py-7">
+        <h3 className="text-2xl md:text-3xl">Local project guides</h3>
+        <ul className="mt-5 grid gap-5 md:grid-cols-3">
+          {guides.map(({ slug, name, topic }) => (
+            <li key={slug}>
+              <Link href={`/areas/${slug}`} className="group block py-2">
+                <span className="text-sm text-umber">{name}</span>
+                <span className="mt-1 block font-display text-xl group-hover:underline">{topic} →</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </section>
   );
 }
