@@ -1,9 +1,9 @@
 "use client";
 
-import { AnalyticsSettings, recordConsultation } from "../components/Analytics";
+import { AnalyticsSettings, ContactLinks, recordCallback, recordConsultation } from "../components/Analytics";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { getBookedSlots, submitBooking, type BookingState } from "./actions";
+import { getBookedSlots, requestCallback, submitBooking, type BookingState } from "./actions";
 
 type Step = {
   name: string;
@@ -67,8 +67,8 @@ const STEPS: Step[] = [
     name: "budget",
     no: "07",
     prompt: "Approximate budget",
+    hint: "Optional",
     type: "choice",
-    required: true,
     other: "Enter an amount",
     options: [
       { value: "$20k – $50k" },
@@ -106,8 +106,8 @@ const STEPS: Step[] = [
     name: "referral",
     no: "10",
     prompt: "How did you hear about us?",
+    hint: "Optional",
     type: "choice",
-    required: true,
     other: "Somewhere else",
     options: [
       { value: "Referral", note: "Who referred you?" },
@@ -133,12 +133,89 @@ const SLOTS = [
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
-export function BookingForm() {
+const field = "mt-2 block min-h-[48px] w-full min-w-0 rounded-lg border border-umber/40 bg-white/40 px-4 text-base font-normal text-ink focus:outline-2 focus:outline-clay";
+const projectChoices = ["Custom home", "Home addition", "Basement apartment", "Garden suite", "Multiplex or development", "Commercial design", "Other / unsure"];
+
+function QuickCall() {
+  const [result, submit, pending] = useActionState(requestCallback, { ok: false });
+  const reported = useRef(false);
+  const [values, setValues] = useState({ name: "", phone: "", municipality: "", projectType: "" });
+  function bind(name: keyof typeof values) {
+    return { name, value: values[name], onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+      const value = e.target.value;
+      setValues(prev => ({ ...prev, [name]: value }));
+    } };
+  }
+  useEffect(() => {
+    if (result.ok && !reported.current) {
+      reported.current = true;
+      recordCallback();
+    }
+  }, [result.ok]);
+
+  if (result.ok) return (
+    <div role="status" className="rounded-xl border border-umber/25 p-7">
+      <h2 className="text-3xl">Thank you for getting in touch.</h2>
+      <p className="mt-3 text-umber">Our team will call you to discuss your project. No appointment has been scheduled.</p>
+    </div>
+  );
+
   return (
-    <>
-      <BookingSteps />
+    <form action={submit} aria-label="Request a callback" className="grid gap-5 sm:grid-cols-2">
+      <input type="text" hidden tabIndex={-1} name="website" autoComplete="off" />
+      <label className="min-w-0 text-sm font-semibold">Your name
+        <input {...bind("name")} className={field} required autoComplete="name" maxLength={100} />
+      </label>
+      <label className="min-w-0 text-sm font-semibold">Phone number
+        <input {...bind("phone")} className={field} type="tel" required autoComplete="tel" maxLength={29} placeholder="Including area code" />
+      </label>
+      <label className="min-w-0 text-sm font-semibold">Project municipality
+        <input {...bind("municipality")} className={field} placeholder="City, town or township" maxLength={100} required />
+      </label>
+      <label className="min-w-0 text-sm font-semibold">Project type
+        <select {...bind("projectType")} className={field} required>
+          <option value="">Select a project</option>
+          {projectChoices.map(value => <option key={value}>{value}</option>)}
+        </select>
+      </label>
+      {result.error && <p role="alert" className="text-clay sm:col-span-2">{result.error}</p>}
+      <div className="sm:col-span-2">
+        <p className="mb-4 text-sm text-umber">We’ll use these details to call you about your project.</p>
+        <button disabled={pending} className="min-h-[48px] w-full rounded-lg bg-ink px-6 text-base text-cream hover:bg-umber disabled:opacity-60">
+          {pending ? "Sending…" : "Request a callback →"}
+        </button>
+      </div>
+    </form>
+  );
+}
+
+export function BookingForm() {
+  const [schedule, setSchedule] = useState(false);
+  return (
+    <main className="min-h-screen pt-32 text-ink">
+      <div className="mx-auto max-w-[740px] px-6">
+        <p className="text-xs uppercase tracking-[0.22em] text-clay">Free initial consultation</p>
+        <h1 className="mt-3 text-4xl leading-tight md:text-5xl">Tell us about your project</h1>
+        <p className="mt-3 text-umber">Discuss design options and permit drawings with our Oakville studio.</p>
+        <div className="my-7 grid grid-cols-2 gap-1 rounded-xl border border-umber/25 p-1">
+          {["Request a callback", "Choose a time"].map((label, i) =>
+            <button type="button" key={label} aria-pressed={schedule === !!i} onClick={() => setSchedule(!!i)}
+              className="min-h-[48px] rounded-lg px-2 text-sm font-semibold aria-pressed:bg-umber aria-pressed:text-cream">
+              {label}
+            </button>)}
+        </div>
+        <div hidden={schedule}><QuickCall /></div>
+        {schedule && <p className="text-sm text-umber">Select a call length and a preferred time. We’ll confirm your appointment by email.</p>}
+        <div className="mt-8 border-t border-umber/25 pt-5">
+          <p className="text-sm font-semibold">Prefer to contact us directly?</p>
+          <div className="flex flex-wrap gap-x-6 text-sm underline underline-offset-4 [&_a]:inline-flex [&_a]:min-h-[44px] [&_a]:items-center [&_a:hover]:!text-clay">
+            <ContactLinks />
+          </div>
+        </div>
+      </div>
+      <div hidden={!schedule}><BookingSteps /></div>
       <div className="py-5 text-center"><AnalyticsSettings /></div>
-    </>
+    </main>
   );
 }
 
@@ -237,7 +314,7 @@ function BookingSteps() {
               sections.current[i] = el;
             }}
             style={{ zIndex: i + 1 }}
-            className="sticky top-0 flex min-h-screen items-center border-t border-umber/15 bg-cream"
+            className={i === 0 ? "bg-cream [&>div]:pt-8" : "sticky top-0 flex min-h-screen items-center border-t border-umber/15 bg-cream"}
           >
             <motion.div
               initial={{ opacity: 0, y: 40 }}

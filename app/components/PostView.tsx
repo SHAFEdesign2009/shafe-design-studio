@@ -135,6 +135,16 @@ function Prose({ block }: { block: ProseBlock }) {
 // The rendered look of a post — shared by the public /blog/[slug] page and the
 // admin editor's live preview, so "what you see" while editing is never a
 // second opinion that can drift from what actually publishes.
+const related: Record<string, [string, string]> = {
+  "what-to-budget-for-permit-drawings-and-approvals-before-construction-starts": ["development-feasibility", "Review the scope of your project"],
+  "custom-home-vs-major-renovation-how-to-actually-decide-between-the-two": ["custom-homes", "Explore custom home design"],
+  "what-an-architect-does-that-a-designer-doesn-t-and-when-you-actually-need-which": ["custom-homes", "Plan a custom home with our studio"],
+  "minor-variance-vs-rezoning-which-one-does-your-project-actually-need": ["development-feasibility", "Explore site planning and feasibility"],
+  "renovation-vs-addition-which-permit-path-applies-and-why-it-changes-your-budget": ["home-additions", "Plan a home addition"],
+  "the-case-for-building-on-not-moving-on": ["home-additions", "Explore home additions"],
+  "making-one-property-work-harder": ["basement-apartments", "Explore basement apartment design"],
+};
+
 export function PostView({
   post,
   backHref,
@@ -146,7 +156,7 @@ export function PostView({
 }) {
   return (
     <div className="grain min-h-screen bg-cream">
-      <main className="pb-24 pt-28 md:pt-32">
+      <main className="overflow-x-clip [overflow-wrap:anywhere] pb-24 pt-28 md:pt-32">
         {/* Header */}
         <header className="mx-auto max-w-[46rem] px-5">
           <Reveal>
@@ -194,16 +204,25 @@ export function PostView({
             }
             return <Prose key={key} block={block} />;
           })}
+          {related[post.slug] && (
+            <aside className="mx-auto mt-12 max-w-[46rem] rounded-xl bg-cream-deep p-6">
+              <p className="text-xs uppercase tracking-widest text-clay">Work with SHAFE</p>
+              <Link className="mt-3 block text-2xl underline underline-offset-4" href={`/services/${related[post.slug][0]}`}>
+                {related[post.slug][1]} →
+              </Link>
+              <Link className="mt-4 inline-flex min-h-[44px] items-center text-sm font-semibold" href="/book">Request a free consultation →</Link>
+            </aside>
+          )}
         </article>
 
         {/* Next */}
         {next && (
-          <div className="mx-auto mt-24 max-w-[46rem] px-5">
-            <div className="flex items-center justify-between border-t border-umber/15 pt-8">
+          <div className="mx-auto mt-12 max-w-[46rem] px-5">
+            <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center border-t border-umber/15 pt-8">
               <span className="text-xs uppercase tracking-[0.2em] text-umber">Next read</span>
               <Link
                 href={`/blog/${next.slug}`}
-                className="group text-right text-2xl text-ink transition-colors hover:text-umber md:text-3xl"
+                className="group text-left sm:text-right text-2xl text-ink transition-colors hover:text-umber md:text-3xl"
               >
                 {next.title}
                 <span className="ml-3 inline-block transition-transform group-hover:translate-x-1">→</span>

@@ -5,6 +5,7 @@ import { useLenis } from "lenis/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { services } from "../lib/services";
 
 const links = [
   { label: "Projects", href: "/projects", plus: false },
@@ -22,12 +23,39 @@ export function Nav() {
   // them back to the homepage section instead.
   const resolve = (h: string) => (h.startsWith("#") && !isHome ? `/${h}` : h);
 
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [dark, setDark] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const lenis = useLenis();
 
   // Close the mobile menu (and stop fighting Lenis for scroll) on route change.
-  useEffect(() => setMenuOpen(false), [pathname]);
+  useEffect(() => {
+    setMenuOpen(false);
+    setServicesOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!servicesOpen && !menuOpen) return;
+    function dismiss(event: Event) {
+      if (event.target instanceof Element && event.target.closest("[data-shafe-nav]")) return;
+      setServicesOpen(false);
+      setMenuOpen(false);
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      document.getElementById(servicesOpen ? "services-toggle" : "menu-toggle")?.focus();
+      setServicesOpen(false);
+      setMenuOpen(false);
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [menuOpen, servicesOpen]);
 
   useEffect(() => {
     if (!menuOpen || !lenis) return;
@@ -80,7 +108,7 @@ export function Nav() {
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 h-[180%] transform-[translateZ(0)] backdrop-blur-md will-change-transform [-webkit-mask-image:linear-gradient(to_bottom,black_35%,transparent)] [mask-image:linear-gradient(to_bottom,black_35%,transparent)]"
       />
-      <nav className="relative flex items-center justify-between px-5 py-3 md:px-8">
+      <nav data-shafe-nav="" className="relative flex items-center justify-between px-5 py-3 md:px-8">
         <Link
           href={resolve("/")}
           aria-label="SHAFE Design Studio, home"
@@ -93,11 +121,25 @@ export function Nav() {
         </Link>
 
         <div className="flex items-center gap-2">
+          <div className="relative hidden lg:block">
+            <button id="services-toggle" type="button" className={pill} aria-expanded={servicesOpen}
+              aria-controls="services-list" onClick={() => setServicesOpen(!servicesOpen)}>
+              Services <span aria-hidden>{servicesOpen ? "−" : "+"}</span>
+            </button>
+            <div id="services-list" hidden={!servicesOpen} className="absolute right-0 top-full mt-2 w-[268px] rounded-xl bg-ink p-3 text-cream shadow-lg">
+              {services.map(service => (
+                <Link key={service.slug} href={`/services/${service.slug}`} onClick={() => setServicesOpen(false)}
+                  className="flex min-h-[44px] items-center rounded-lg px-4 text-sm hover:bg-cream/10 focus:bg-cream/10">
+                  {service.name}
+                </Link>
+              ))}
+            </div>
+          </div>
           {links.map((l) => (
             <Link
               key={l.label}
               href={resolve(l.href)}
-              className={`${pill} hidden sm:flex`}
+              className={`${pill} hidden lg:flex`}
             >
               {l.label}
               {l.plus && <span className="text-sm leading-none">+</span>}
@@ -106,17 +148,17 @@ export function Nav() {
 
           <Link
             href={resolve("/book")}
-            className="flex items-center gap-1.5 rounded-lg bg-terracotta px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-cream backdrop-blur-md transition-colors duration-500 hover:bg-clay"
+            className="flex items-center gap-1.5 rounded-lg bg-terracotta min-h-[44px] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-cream backdrop-blur-md transition-colors duration-500 hover:bg-clay"
           >
             Book Now
           </Link>
 
           <button
             type="button"
-            onClick={() => setMenuOpen((o) => !o)}
+            id="menu-toggle" onClick={() => { setServicesOpen(false); setMenuOpen((o) => !o); }}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
-            className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cream/60 backdrop-blur-md transition-colors duration-500 hover:bg-cream/75 sm:hidden"
+            className="relative flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-lg bg-cream/60 backdrop-blur-md transition-colors duration-500 hover:bg-cream/75 lg:hidden"
           >
             <motion.span
               className="absolute left-1/2 top-1/2 -ml-2.5 h-[1.5px] w-5 bg-ink"
@@ -143,12 +185,20 @@ export function Nav() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-x-3 top-full mt-2 flex flex-col gap-1 rounded-xl border border-cream/10 bg-ink/90 p-3 backdrop-blur-md sm:hidden"
+              data-lenis-prevent="" className="absolute max-h-[calc(100dvh-80px)] overflow-y-auto inset-x-3 top-full mt-2 flex flex-col gap-1 rounded-xl border border-cream/10 bg-ink/90 p-3 backdrop-blur-md lg:hidden"
             >
+              <p className="px-4 pt-3 text-xs uppercase tracking-widest text-sand">Services</p>
+              {services.map(service => (
+                <Link key={service.slug} href={`/services/${service.slug}`} onClick={() => setMenuOpen(false)}
+                  className="flex min-h-[44px] items-center rounded-lg px-4 text-base text-cream hover:bg-cream/10">
+                  {service.name}
+                </Link>
+              ))}
+              <div className="my-2 border-t border-cream/25" />
               {links.map((l) => (
                 <Link
                   key={l.label}
-                  href={resolve(l.href)}
+                  href={resolve(l.href)} onClick={() => setMenuOpen(false)}
                   className="rounded-lg px-4 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-cream transition-colors hover:bg-cream/10"
                 >
                   {l.label}

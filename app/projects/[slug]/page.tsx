@@ -198,7 +198,7 @@ export default async function ProjectPage({
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
       />
-      <main className="mx-auto max-w-[1600px] px-4 pb-24 pt-28 md:px-8 md:pt-32">
+      <main className="overflow-x-clip [overflow-wrap:anywhere] mx-auto max-w-[1600px] px-4 pb-24 pt-28 md:px-8 md:pt-32">
         <Reveal className="mb-10 md:mb-16">
           <p className="text-[0.7rem] uppercase tracking-[0.3em] text-umber">
             Selected Work — {String(index + 1).padStart(2, "0")}
@@ -292,11 +292,11 @@ export default async function ProjectPage({
           <Gallery images={project.images} alt={project.title} variant={index % 4} />
         )}
 
-        <div className="mt-20 flex items-center justify-between border-t border-umber/15 pt-8">
+        <div className="mt-20 flex flex-col items-start gap-4 sm:flex-row sm:items-center justify-between border-t border-umber/15 pt-8">
           <span className="text-xs uppercase tracking-[0.2em] text-umber">Next project</span>
           <Link
             href={`/projects/${next.slug}`}
-            className="group text-right text-2xl text-ink transition-colors hover:text-umber md:text-3xl"
+            className="group text-left sm:text-right text-2xl text-ink transition-colors hover:text-umber md:text-3xl"
           >
             {next.name}
             <span className="ml-3 inline-block transition-transform group-hover:translate-x-1">→</span>

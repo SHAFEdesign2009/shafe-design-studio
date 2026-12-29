@@ -1,44 +1,61 @@
-"use client";
-
-import { motion } from "motion/react";
 import { Reveal } from "./Reveal";
 
-import { BUSINESS } from "../lib/site";
+// Keep in row order with the four-column artwork in public.
+const places = [
+  "Oakville", "Burlington", "Milton", "Brampton",
+  "Peterborough", "Mississauga", "Hamilton", "County of Brant",
+  "Ajax", "Barrie", "Caledon", "Cambridge",
+  "East Gwillimbury", "Guelph", "Halton Hills", "Ingersoll",
+  "Innisfil", "Kingston", "Kitchener", "London",
+  "Markham", "Newmarket", "Niagara Falls", "North Bay",
+  "Orangeville", "Orillia", "Oshawa", "Pickering",
+  "Richmond Hill", "Shelburne", "Thorold", "Vaughan",
+  "Wainfleet", "Waterloo",
+];
 
-const places = BUSINESS.municipalities;
+function Gallery({ start, end }: { start: number; end: number }) {
+  return (
+    <ul className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-4">
+      {places.slice(start, end).map((name, index) => {
+        const i = start + index;
+        return (
+          <li key={name} className="overflow-hidden flex flex-col items-center justify-center gap-3 px-2 py-5 text-center md:py-7">
+            <span
+              aria-hidden="true"
+              className="block aspect-[2/1] w-full max-w-[180px]"
+              style={{
+                backgroundImage: "url(/ontario-signage.webp)",
+                backgroundSize: "400% 900%",
+                backgroundPosition: `${((i % 4) * 100) / 3}% ${Math.floor(i / 4) * 12.5}%`,
+              }}
+            />
+            <span className="font-display text-base leading-6 text-ink md:text-lg">{name}</span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 export function Municipalities() {
   return (
-    <section className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
+    <section aria-labelledby="service-areas" className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
       <Reveal>
-        <p className="text-xs uppercase tracking-[0.3em] text-clay">
-          Where we work
-        </p>
-        <h2 className="mt-4 max-w-2xl text-4xl leading-[1.05] text-ink md:text-5xl">
-          Municipalities we work with
+        <p className="text-xs uppercase tracking-[0.3em] text-clay">Where we work</p>
+        <h2 id="service-areas" className="mt-4 mb-10 text-4xl leading-tight text-ink md:text-5xl">
+          Municipalities we serve
         </h2>
       </Reveal>
-
-      <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-umber/15 bg-umber/15 sm:grid-cols-3">
-        {places.map((p, i) => (
-          <motion.div
-            key={p}
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.5, delay: i * 0.06 }}
-            className="flex items-center justify-center bg-cream px-6 py-12 text-center transition-colors duration-300 hover:bg-cream-deep"
-          >
-            <span className="font-display text-2xl text-ink md:text-3xl">{p}</span>
-          </motion.div>
-        ))}
-      </div>
-
-      <Reveal delay={0.1}>
-        <p className="mt-8 text-center text-sm uppercase tracking-[0.25em] text-umber/60">
-          And many more
-        </p>
-      </Reveal>
+      <Gallery start={0} end={8} />
+      <details className="group mt-6 text-center">
+        <summary className="mx-auto mb-6 w-fit cursor-pointer list-none rounded border border-umber/40 px-5 py-3 font-medium text-ink hover:bg-cream-deep [&::-webkit-details-marker]:hidden">
+          <span className="group-open:hidden">Show all {places.length} municipalities +</span>
+          <span className="hidden group-open:inline">Show fewer municipalities −</span>
+        </summary>
+        <Gallery start={8} end={places.length} />
+      </details>
+      <p className="mt-8 text-center text-ink">We serve these communities and many more across Ontario.</p>
+      <p className="mt-2 text-center text-sm text-umber">Logos identify service areas and do not imply municipal endorsement.</p>
     </section>
   );
 }

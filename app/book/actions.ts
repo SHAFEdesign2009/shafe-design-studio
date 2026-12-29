@@ -118,3 +118,37 @@ export async function submitBooking(
 
   return { ok: true };
 }
+
+// A callback is an enquiry only. Never reserve a calendar slot or auto-email a supplied address.
+export async function requestCallback(_prev: BookingState, data: FormData): Promise<BookingState> {
+  const read = (key: string) => String(data.get(key) ?? "").trim();
+  const name = read("name");
+  const phone = read("phone");
+  const municipality = read("municipality");
+  const project = read("projectType");
+  if (read("website") || [name, municipality, project].some(v =>
+    !v || v.length > 100 || /[\r\n]/.test(v))) {
+    return { ok: false, error: "Please check your name, municipality and project type." };
+  }
+  if (!/^[+]?[(0-9][0-9(). -]{8,28}$/.test(phone) || !/^1?\d{10}$/.test(phone.replace(/\D/g, ""))) {
+    return { ok: false, error: "Please enter a 10-digit phone number, including the area code." };
+  }
+  const to = process.env.BOOKING_TO_EMAIL;
+  const key = process.env.RESEND_API_KEY;
+  const failure = { ok: false, error: "We couldn’t send your request. Please try again or call us directly." };
+  if (!key || !to) return failure;
+  try {
+    const sent = await send({
+      to,
+      subject: "New consultation callback request",
+      text: [
+        "Please call this prospective client. No appointment has been reserved.",
+        "Name: " + name, "Phone: " + phone, "Municipality: " + municipality,
+        "Project type: " + project,
+      ].join("\n"),
+    }, key);
+    return sent ? { ok: true } : failure;
+  } catch {
+    return failure;
+  }
+}
