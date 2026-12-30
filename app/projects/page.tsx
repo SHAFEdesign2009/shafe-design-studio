@@ -17,6 +17,13 @@ export default function AllWorkPage() {
       <main className="mx-auto max-w-[1600px] px-4 pb-24 pt-28 md:px-8 md:pt-32">
         <Reveal className="mb-10 md:mb-16">
           <h1 className="mt-3 text-4xl text-ink md:text-6xl">All Work</h1>
+          <a
+            href="/SHAFE-Portfolio-2026.pdf"
+            download="SHAFE-Portfolio-2026.pdf"
+            className="mt-4 inline-flex min-h-11 items-center rounded border border-umber/40 px-4 py-2 text-base text-ink transition-colors hover:bg-cream-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-umber"
+          >
+            Download 2026 portfolio (PDF)
+          </a>
         </Reveal>
 
         <div className="columns-1 gap-2 sm:columns-2 lg:columns-3">
