@@ -288,6 +288,29 @@ export default async function ProjectPage({
               </section>
             )}
           </>
+        ) : slug === "triplex-home-etobicoke-2026" || slug === "house-addition-oakville-2026" ? (
+          <div className="mx-auto grid min-w-0 grid-cols-1 gap-6">
+            {project.images.map((src, i) => {
+              const triplex = slug === "triplex-home-etobicoke-2026";
+              const night = src.includes("Nightview");
+              const width = triplex ? 1168 : 1355;
+              return (
+                <Image
+                  key={src}
+                  src={src}
+                  alt={triplex ? "Etobicoke triplex front elevation" : night
+                    ? "Oakville house addition, existing and proposed elevations at night"
+                    : "Oakville house addition, existing and proposed elevations in daylight"}
+                  width={width}
+                  height={triplex ? 718 : night ? 793 : 755}
+                  sizes={triplex ? "(max-width: 1168px) 100vw, 1168px" : "(max-width: 1355px) 100vw, 1355px"}
+                  className="mx-auto block h-auto w-full object-contain"
+                  style={{ maxWidth: width }}
+                  priority={i === 0}
+                />
+              );
+            })}
+          </div>
         ) : (
           <Gallery images={project.images} alt={project.title} variant={index % 4} />
         )}
