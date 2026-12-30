@@ -190,3 +190,32 @@ main .columns-1:has(> :only-child .group > img.object-cover) {
   height: auto;
   background-color: transparent;
 }
+
+/* On phones keep the full image between the introduction and slide controls. */
+@media (max-width: 767px), (max-height: 540px) and (pointer: coarse) {
+  #top .hero-open {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto clamp(210px, 72vw, 420px) auto;
+    height: auto;
+    min-height: 0;
+  }
+  #top .hero-open > div.top-0 {
+    position: relative;
+    grid-area: 1 / 1;
+    padding: 1.25rem 1rem;
+  }
+  #top .hero-open > div.inset-0 {
+    position: relative;
+    grid-area: 2 / 1;
+    min-width: 0;
+  }
+  #top .hero-open > div.pointer-events-none { display: none; }
+  #top .hero-open > div.bottom-5 {
+    position: relative;
+    grid-area: 3 / 1;
+    inset: auto;
+    padding: 0.75rem;
+  }
+  #top .hero-open > div.bottom-5 > div { max-width: 100%; }
+}
