@@ -147,3 +147,46 @@ h6,
   opacity: 0;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+
+/* Let each project photo determine its frame, including on hover. */
+main .group.bg-espresso:has(> img.object-cover),
+a[href^="/projects/"] > div:has(> img.object-cover) {
+  aspect-ratio: auto;
+  border-radius: 0;
+  background: transparent;
+}
+a[href^="/projects/"]:has(> div > img.object-cover) {
+  border-radius: 0;
+}
+main .group.bg-espresso > img.object-cover,
+a[href^="/projects/"] > div > img.object-cover {
+  /* Next Image fill supplies inline positioning and height. */
+  position: static !important;
+  height: auto !important;
+  width: 100%;
+  display: block;
+  min-height: 1px;
+  object-fit: contain;
+  scale: none;
+  transform: none;
+  transition: none;
+}
+/* Keep short galleries together instead of leaving empty columns. */
+main .columns-1:has(> :only-child .group > img.object-cover) {
+  columns: 1;
+}
+@media (min-width: 640px) {
+  main .columns-1:has(> :nth-child(2):last-child .group > img.object-cover) {
+    columns: 2;
+  }
+}
+/* Fit each slide, even during the animated crossfade. */
+#top .hero-open img { object-fit: contain; }
+#top .hero-open div:has(> img.object-cover) { transform: none !important; }
+.span-item > div[style*="background-image"] {
+  background-size: contain;
+  background-repeat: no-repeat;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  background-color: transparent;
+}
