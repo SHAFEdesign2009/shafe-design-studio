@@ -6,8 +6,8 @@ import { Reveal } from "./Reveal";
 
 const stats = [
   { value: 1000, suffix: "+", label: "Satisfied Customers" },
-  { value: 18, suffix: "", label: "Years of Practice" },
-  { value: 6, suffix: "", label: "Municipalities Served" },
+  { value: 25, suffix: "+", label: "Years of Practice" },
+  { value: 35, suffix: "+", label: "Municipalities Served" },
 ];
 
 // Counts up from 0 to `to` the first time it scrolls into view.
