@@ -55,6 +55,24 @@ export function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
   const lenis = useLenis();
 
+  function visitCategory(event: React.MouseEvent<HTMLAnchorElement>, slug: string) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    setServicesOpen(false);
+    setMenuOpen(false);
+    const id = 'services-' + slug;
+    const target = document.getElementById(id);
+    if (!isHome || !target) return;
+    event.preventDefault();
+    event.stopPropagation();
+    window.history.replaceState(null, '', '/#' + id);
+    requestAnimationFrame(() => {
+      if (lenis) lenis.scrollTo(target, { force: true, immediate: true, offset: -72 });
+      else target.scrollIntoView();
+      target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    });
+  }
+
   // Close the mobile menu (and stop fighting Lenis for scroll) on route change.
   useEffect(() => {
     setMenuOpen(false);
@@ -155,7 +173,7 @@ export function Nav() {
             </button>
             <div id="services-list" hidden={!servicesOpen} className="absolute right-0 top-full mt-2 w-[310px] max-h-[75dvh] overflow-y-auto rounded-xl bg-ink p-3 text-cream shadow-lg">
               {services.map(service => (
-                <Link key={service.slug} href={`/#services-${service.slug}`} onClick={(event) => { event.stopPropagation(); setServicesOpen(false); }}
+                <Link key={service.slug} href={`/#services-${service.slug}`} onClick={(event) => visitCategory(event, service.slug)}
                   className="flex min-h-[44px] items-center rounded-lg px-4 text-sm hover:bg-cream/10 focus:bg-cream/10">
                   {service.name}
                 </Link>
@@ -216,7 +234,7 @@ export function Nav() {
             >
               <p className="px-4 pt-3 text-xs uppercase tracking-widest text-sand">Services</p>
               {services.map(service => (
-                <Link key={service.slug} href={`/#services-${service.slug}`} onClick={(event) => { event.stopPropagation(); setMenuOpen(false); }}
+                <Link key={service.slug} href={`/#services-${service.slug}`} onClick={(event) => visitCategory(event, service.slug)}
                   className="flex min-h-[44px] items-center rounded-lg px-4 text-base text-cream hover:bg-cream/10">
                   {service.name}
                 </Link>
