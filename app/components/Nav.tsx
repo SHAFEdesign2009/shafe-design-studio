@@ -155,7 +155,7 @@ export function Nav() {
             </button>
             <div id="services-list" hidden={!servicesOpen} className="absolute right-0 top-full mt-2 w-[310px] max-h-[75dvh] overflow-y-auto rounded-xl bg-ink p-3 text-cream shadow-lg">
               {services.map(service => (
-                <Link key={service.slug} href={`/#services-${service.slug}`} onClick={() => setServicesOpen(false)}
+                <Link key={service.slug} href={`/#services-${service.slug}`} onClick={(event) => { event.stopPropagation(); setServicesOpen(false); }}
                   className="flex min-h-[44px] items-center rounded-lg px-4 text-sm hover:bg-cream/10 focus:bg-cream/10">
                   {service.name}
                 </Link>
@@ -216,7 +216,7 @@ export function Nav() {
             >
               <p className="px-4 pt-3 text-xs uppercase tracking-widest text-sand">Services</p>
               {services.map(service => (
-                <Link key={service.slug} href={`/#services-${service.slug}`} onClick={() => setMenuOpen(false)}
+                <Link key={service.slug} href={`/#services-${service.slug}`} onClick={(event) => { event.stopPropagation(); setMenuOpen(false); }}
                   className="flex min-h-[44px] items-center rounded-lg px-4 text-base text-cream hover:bg-cream/10">
                   {service.name}
                 </Link>
