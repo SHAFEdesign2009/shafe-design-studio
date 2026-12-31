@@ -5,7 +5,7 @@ import { useLenis } from "lenis/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { services } from "../lib/services";
+
 
 const links = [
   { label: "Projects", href: "/projects", plus: false },
@@ -15,6 +15,33 @@ const links = [
 
 const pill =
   "flex items-center gap-1.5 font-semibold rounded-lg  bg-cream/60 px-5 py-2.5 text-xs uppercase tracking-[0.18em] text-ink backdrop-blur-md transition-colors duration-500 hover:bg-cream/75";
+
+const services = [
+  {
+    "slug": "residential",
+    "name": "Residential Design"
+  },
+  {
+    "slug": "commercial",
+    "name": "Commercial Design"
+  },
+  {
+    "slug": "development",
+    "name": "Development & Municipal Approvals"
+  },
+  {
+    "slug": "permits",
+    "name": "Building Permits & Technical Services"
+  },
+  {
+    "slug": "interiors",
+    "name": "Interior Design & Visualization"
+  },
+  {
+    "slug": "construction",
+    "name": "Construction & Project Management"
+  }
+];
 
 export function Nav() {
   const pathname = usePathname();
@@ -126,9 +153,9 @@ export function Nav() {
               aria-controls="services-list" onClick={() => setServicesOpen(!servicesOpen)}>
               Services <span aria-hidden>{servicesOpen ? "−" : "+"}</span>
             </button>
-            <div id="services-list" hidden={!servicesOpen} className="absolute right-0 top-full mt-2 w-[268px] rounded-xl bg-ink p-3 text-cream shadow-lg">
+            <div id="services-list" hidden={!servicesOpen} className="absolute right-0 top-full mt-2 w-[310px] max-h-[75dvh] overflow-y-auto rounded-xl bg-ink p-3 text-cream shadow-lg">
               {services.map(service => (
-                <Link key={service.slug} href={`/services/${service.slug}`} onClick={() => setServicesOpen(false)}
+                <Link key={service.slug} href={`/#services-${service.slug}`} onClick={() => setServicesOpen(false)}
                   className="flex min-h-[44px] items-center rounded-lg px-4 text-sm hover:bg-cream/10 focus:bg-cream/10">
                   {service.name}
                 </Link>
@@ -189,7 +216,7 @@ export function Nav() {
             >
               <p className="px-4 pt-3 text-xs uppercase tracking-widest text-sand">Services</p>
               {services.map(service => (
-                <Link key={service.slug} href={`/services/${service.slug}`} onClick={() => setMenuOpen(false)}
+                <Link key={service.slug} href={`/#services-${service.slug}`} onClick={() => setMenuOpen(false)}
                   className="flex min-h-[44px] items-center rounded-lg px-4 text-base text-cream hover:bg-cream/10">
                   {service.name}
                 </Link>
