@@ -47,7 +47,7 @@ const team = [
     role: "Founder & Creative Principal",
     credentials: "B.Arch. · Ontario Registered Building Designer · BCIN 105262",
     bio: [
-      "Salman leads design and technical review at SHAFE. He brings more than 24 years of experience in building design, construction management and municipal approvals in Canada and internationally.",
+      "Salman leads design and technical review at SHAFE. He brings 25+ years of experience in building design, construction management and municipal approvals in Canada and internationally.",
       "His earlier work includes managing renovations at Hilton Toronto and coordinating design for the Park Hyatt in Jeddah. With Turner Construction, he contributed to the planning and design of the Esmeralda district at King Abdullah Economic City in Saudi Arabia.",
       "Salman also serves on the Town of Milton’s Committee of Adjustment and Consent for the 2023–2027 term.",
     ],
@@ -64,7 +64,7 @@ const team = [
   {
     name: "Vedasruthi Venkatraman",
     role: "Senior Design Technologist & BIM Specialist",
-    credentials: "B.Arch. · BIM Certified · Registered Architect in India",
+    credentials: "B.Arch. · BIM Certified",
     bio: [
       "Vedasruthi, known as Veda, brings eight years of residential and commercial design experience. She earned her Bachelor of Architecture at Anna University in India and worked at Bodhi Kruthak Architects in Chennai, following projects from early concepts through construction and handover.",
       "At SHAFE, Veda develops permit drawings, construction details and building information models. She uses Revit, AutoCAD, SketchUp, Lumion and Twinmotion to help clients see how spaces, materials and finishes will come together before construction begins.",
