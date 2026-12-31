@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N:SHAFE Design Studio;;;;
+FN:SHAFE Design Studio
+ORG:SHAFE Design Studio
+X-ABShowAs:COMPANY
+TEL;TYPE=WORK,VOICE,PREF:+16474717441
+TEL;TYPE=WORK,VOICE:+16474737441
+EMAIL;TYPE=WORK,INTERNET:info@shafeinc.com
+URL:https://www.shafedesign.com/
+ADR;TYPE=WORK:;;126 Burnhamthorpe Rd E\, Unit A;Oakville;ON;L6H 0X9;Canada
+NOTE:Residential and commercial building design and permit drawings.
+END:VCARD
