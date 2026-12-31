@@ -45,7 +45,7 @@ const team = [
   {
     name: "Salman Ellahi",
     role: "Founder & Creative Principal",
-    credentials: "B.Arch. · Ontario Registered Building Designer · BCIN 105262",
+    credentials: "B.Arch. · Ontario Registered Building Designer\u00a0· BCIN\u00a0105262",
     bio: [
       "Salman leads design and technical review at SHAFE. He brings 25+ years of experience in building design, construction management and municipal approvals in Canada and internationally.",
       "His earlier work includes managing renovations at Hilton Toronto and coordinating design for the Park Hyatt in Jeddah. With Turner Construction, he contributed to the planning and design of the Esmeralda district at King Abdullah Economic City in Saudi Arabia.",
