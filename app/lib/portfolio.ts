@@ -46,14 +46,26 @@ export function getProjects(): Project[] {
         .trim()
         .split(",")
         .map((s) => s.trim());
+      const slug = slugify(folder);
+      if (slug === "custom-house-milton-june-2021") {
+        images.unshift("/images/milton-elevation.webp");
+      }
       return {
-        slug: slugify(folder),
+        slug,
         name,
         meta: rest.join(" · "),
         title: folder.trim(),
         cover: images[0],
         images,
       };
+    })
+    .concat({
+      slug: "townhouse-development-stoney-creek",
+      name: "Townhouse Development",
+      meta: "Stoney Creek",
+      title: "Townhouse Development, Stoney Creek",
+      cover: "/images/stoney-creek-townhouses.jpg",
+      images: ["/images/stoney-creek-townhouses.jpg"],
     })
     .filter((p) => p.images.length > 0)
     .sort((a, b) => a.name.localeCompare(b.name));
