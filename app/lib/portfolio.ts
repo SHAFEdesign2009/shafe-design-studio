@@ -50,6 +50,10 @@ export function getProjects(): Project[] {
       if (slug === "custom-house-milton-june-2021") {
         images.unshift("/images/milton-elevation.webp");
       }
+      if (slug === "dental-clinic-milton-sept-2023") {
+        const chair = images.indexOf(encodePath("portfolio", folder, "Image 2 from Dropbox.jpeg"));
+        if (chair > 0) images.unshift(...images.splice(chair, 1));
+      }
       return {
         slug,
         name,
