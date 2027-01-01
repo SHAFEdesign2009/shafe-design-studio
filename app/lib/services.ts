@@ -15,7 +15,7 @@ export const categories = [
     "slug": "development",
     "name": "Development & Municipal Approvals",
     "summary": "Explore what fits on your land and identify the applications your proposal may need.",
-    "project": "lakeshore-development-burlington-2025"
+    "project": "townhouse-development-stoney-creek"
   },
   {
     "slug": "permits",
@@ -185,6 +185,7 @@ export const services = [
     "answer": "Yes. For example, we can sketch how converting an existing house and building a new multi-unit home would each affect parking, entrances and outdoor space. A preliminary review can flag questions to take to the municipality before you commission detailed drawings.",
     "preparation": "Share the property address, a survey or parcel sketch, your preferred unit count and any written municipal feedback. Tell us whether you intend to retain the existing building.",
     "projects": [
+      "townhouse-development-stoney-creek",
       "lakeshore-development-burlington-2025",
       "tri-plex-cambridge-2023"
     ],
